@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<article class="wrap article">
+  <a class="back-link" href="{{ '/' | relative_url }}#research"><span aria-hidden="true">←</span> All posts</a>
+  <header class="article-header">
+    <div class="metadata">
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%b %d, %Y' }}</time>
+      {% if page.topic %}<span class="topic">{{ page.topic | escape }}</span>{% endif %}
+    </div>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.summary %}<p class="lede">{{ page.summary | escape }}</p>{% endif %}
+  </header>
+  <div class="prose">{{ content }}</div>
+</article>

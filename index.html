@@ -1,0 +1,39 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <h1>Cybersecurity<br>research.</h1>
+      <p class="lede">{{ site.description | escape }}</p>
+      <a class="hero-link" href="#research">Browse posts <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="signal" aria-hidden="true">
+      <div class="signal-line"></div>
+      <span class="signal-point"></span>
+    </div>
+  </div>
+</section>
+<section class="wrap research" id="research" aria-labelledby="research-title">
+  <h2 id="research-title">Latest posts</h2>
+  {% if site.posts.size > 0 %}
+  <ul class="post-list">
+    {% for post in site.posts %}
+    <li class="post">
+      <div class="metadata">
+        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %d, %Y' }}</time>
+        {% if post.topic %}<span class="topic">{{ post.topic | escape }}</span>{% endif %}
+      </div>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }} <span aria-hidden="true">↗</span></a></h3>
+      {% if post.summary %}<p>{{ post.summary | escape }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>No posts yet.</p>
+  {% endif %}
+</section>
+<section class="wrap about" id="about" aria-labelledby="about-title">
+  <h2 id="about-title">About this notebook</h2>
+  <p>I use this space to document research questions, test setups, observations, and limitations that are worth revisiting or sharing.</p>
+</section>
